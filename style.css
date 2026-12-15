@@ -53,8 +53,8 @@ header::after { width: 46%; right: 0; top: 5.9em; transform: rotate(17deg); }
 .window { width: 4.4em; height: 4.1em; overflow: hidden; margin: .45em 0 .25em; display: grid; place-content: center; }
 .window img { width: 11em; }
 .mobile { display: none; }
-.project-page { padding: 6%; font-size: 18px; }
-.project-page h1 { position: static; transform: none; font-size: clamp(30px, 6vw, 64px); }
+.project-page:not(:target),
+body:has(.project-page:target) > :is(header, main) { display: none; }
 
 .info { display: grid; grid-template-columns: 57% 40%; gap: 3%; margin: 1em 7% 2em 6%; align-items: center; }
 section { padding: 1.7em 1.15em; }
@@ -89,5 +89,109 @@ section::after { inset: 0 -5%; border-block: .28em solid #328851; transform: ske
     #kontakt { border-color: #085abe; margin-top: 120px; }
     .email { margin: 56px 0 0; }
     .email img { width: 32px; margin-bottom: 6px; }
+}
+
+/* Projektvisninger */
+.project-page { position: relative; padding: 2.7% 7% 6%; }
+.project-page .sun { top: 1.5em; right: 4.2%; }
+.project-page nav {
+    position: static;
+    transform: none;
+    gap: 2.5em;
+    font-size: .89em;
+    margin-bottom: 3.4em;
+}
+.project-page .back { color: #173d9a; margin-right: 28%; }
+.project-page h1 {
+    position: static;
+    transform: none;
+    color: inherit;
+    font-size: 2.22em;
+}
+.project-page h2 { font-size: 1.33em; margin: 0 0 .25em; }
+.year { font-size: .89em; margin-top: .4em; }
+.gallery { display: flex; align-items: center; gap: .6em; }
+.gallery img { display: block; min-width: 0; width: 100%; height: auto; }
+
+.grobund { margin-right: -5%; --width: 69%; }
+.study {
+    display: grid;
+    grid-template-columns: var(--width, 72%) 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 2%;
+    margin-top: 3.2em;
+}
+.study-title { padding-top: 1em; }
+.study-title h2::after, #kunstprojekter h1::after {
+    content: "";
+    display: block;
+    width: 2.35rem;
+    height: .25rem;
+    margin: .25em 0 .45em;
+    background: var(--accent, #328851);
+}
+.study-title p, .project-link { font-size: .89em; }
+.study .gallery { grid-area: 1 / 1 / 3 / 2; align-self: start; }
+.description { display: flex; flex-direction: column; align-items: start; padding-top: .9em; }
+.description p:last-of-type { margin-bottom: 1em; }
+.project-link { margin-top: auto; padding: .2em .5em; background: #e3ed52; }
+.wax { --width: 67%; --accent: #73529c; margin-top: 5em; }
+.sundance { --width: 57%; --accent: #aa221e; column-gap: 4%; margin-top: 4em; }
+.sundance .gallery { gap: 0; }
+.sundance img { aspect-ratio: .59; object-fit: cover; }
+
+#kunstprojekter { --accent: #267395; font-size: .89em; line-height: 1.35; }
+#kunstprojekter nav, #kunstprojekter .year { font-size: 1em; }
+#kunstprojekter h1 { font-size: 2.5em; }
+#kunstprojekter h2 { font-size: 1.5em; margin-top: 2em; }
+#kunstprojekter .gallery { gap: 1em; }
+.research { width: 85%; margin-top: .7em; }
+@media (min-width: 961px) {
+    #kunstprojekter .gallery { display: grid; }
+    .research { grid-template-columns: 1.12fr 1.36fr .92fr; }
+    .film { grid-template-columns: 1.76fr 1.74fr 1.61fr 1.76fr 1.37fr; }
+    .game { grid-template-columns: 1.33fr 1.62fr 1.41fr; }
+}
+.project-page figure { margin: 2.4em 0 0; }
+.game { width: 91%; }
+.game-title { display: none; }
+.painting p { width: fit-content; border: 1px dashed; padding: 1em; }
+
+@media (max-width: 960px) {
+    .project-page { padding: 28px 0 44px; }
+    .project-page nav {
+        flex-wrap: wrap;
+        gap: 1.3em 1.6em;
+        font-size: 15px;
+        margin-bottom: 1em;
+        padding: 0;
+        border: 0;
+    }
+    .project-page .back { flex-basis: 100%; margin: 0; }
+    .project-page nav a:last-child { margin: 0; }
+    .project-page h1, #kunstprojekter h1 { margin: 0; font-size: 32px; }
+    .project-page h2, #kunstprojekter h2 { font-size: 27px; margin: 0; }
+    .study, .project-page figure, .research {
+        display: block;
+        margin: 1.4em 0;
+        padding-bottom: 1.6em;
+        border-bottom: 1px solid #89877d;
+    }
+    .study-title { padding: 0 0 .8em; }
+    .study-title h2::after { margin: .08em 0 .2em; }
+    .project-page .gallery { width: 100%; flex-direction: column; gap: .8em; }
+    .sundance .gallery { flex-direction: row; gap: 0; }
+    .project-link { font-size: 15px; }
+    .description p:last-of-type { margin-bottom: 2em; }
+    #kunstprojekter { font-size: 16px; line-height: 1.5; }
+    #kunstprojekter nav { font-size: 15px; }
+    #kunstprojekter .year { font-size: 14px; margin-bottom: 1.4em; }
+    #kunstprojekter h1::after, .painting { display: none; }
+    #kunstprojekter .gallery img { width: 100%; }
+    #kunstprojekter .film { display: grid; grid-template-columns: 1fr 1fr; gap: .8em; }
+    .game-title { display: block; }
+    .project-page figure { margin-top: 1em; }
+    .project-page figure:last-of-type { border: 0; }
+    figcaption { font-size: 14px; margin-top: .6em; }
 }
 

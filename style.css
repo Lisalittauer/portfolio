@@ -12,8 +12,8 @@ body {
 h1, h2, .projects { font-family: 'Reem Kufi Ink', 'Trebuchet MS', sans-serif; font-weight: normal; }
 h1, h2, p { margin: 0; }
 a { color: #6b551f; }
-a:not(.projects a):is(:hover, :focus-visible),
-.projects a:is(:hover, :focus-visible) .project-title { background-color: #e3ed52; }
+a:not(.projects a):is(:hover, :focus-visible) { background-color: #e3ed52; }
+.projects a:is(:hover, :focus-visible) .project-title { background-color: #50d9c8; }
 header, section { position: relative; }
 header { height: 20em; padding: 8.9em 0 0 4.9%; font-size: 1em; }
 header p { width: 52%; font-size: 1.222em; line-height: 1.41; }
@@ -46,11 +46,11 @@ header::after { width: 46%; right: 0; top: 5.9em; transform: rotate(17deg); }
 .projects::before { left: 2.5%; top: -5.1em; transform: rotate(1.8deg); }
 .projects::after { right: 2.5%; top: -4em; transform: rotate(-2.6deg); }
 .projects a { position: absolute; display: flex; align-items: center; color: inherit; text-underline-offset: .33em; text-decoration-thickness: .05em; }
-#studie { left: 9.5%; flex-direction: column; }
-#kunst { right: 13.5%; top: 1.85em; flex-direction: column-reverse; }
+#studie, #kunst { top: 1.85em; flex-direction: column-reverse; }
+#studie { left: 23%; }
+#kunst { right: 13.5%; }
 .arrow { width: 1.5em; }
-#studie .arrow { margin-bottom: -.45em; }
-#kunst .arrow { transform: rotate(180deg); }
+.projects .arrow { transform: rotate(180deg); }
 .window { width: 4.4em; height: 4.1em; overflow: hidden; margin: .45em 0 .25em; display: grid; place-content: center; }
 .window img { width: 11em; }
 .mobile { display: none; }
@@ -63,7 +63,7 @@ p + p { margin-top: 1.4em; }
     /* Hver streg har sin egen hældning. */
     .info section::before, .info section::after {
         width: .26em;
-        background: #5c8d3a;
+        background: currentColor;
         top: -4%;
         bottom: -3%;
     }
@@ -75,16 +75,15 @@ p + p { margin-top: 1.4em; }
         left: -4%;
         right: -4%;
         height: .12em;
-        background: #328851;
+        background: currentColor;
         pointer-events: none;
     }
     #om h2::before { top: 0; transform: rotate(-1.5deg); }
     #om h2::after { bottom: 0; transform: rotate(.5deg); }
     #kontakt { padding: 2em 2.1em 1.5em 1.8em; margin-top: 2.6em; }
-    #kontakt::before, #kontakt::after { background: #48747e; transform: rotate(-1.6deg); }
+    #kontakt::before, #kontakt::after { transform: rotate(-1.6deg); }
     #kontakt::before { left: 0; top: -9%; }
     #kontakt::after { right: 0; bottom: -9%; }
-    #kontakt h2::before, #kontakt h2::after { background: #085abe; }
     #kontakt h2::before { top: 0; transform: rotate(3deg); }
     #kontakt h2::after { bottom: 0; transform: rotate(3.7deg); }
     #kontakt .email { margin-left: 60%; }
@@ -106,12 +105,13 @@ p + p { margin-top: 1.4em; }
     .cta { position: relative; display: inline-block; left: auto; top: auto; margin-top: 36px; font-size: 15px; }
     .cta::before { left: 95%; top: -.9em; transform: rotate(-90deg); width: 2.6em; }
     .projects { font-size: 29px; height: 8em; margin-top: 1.15em; }
-    #studie { left: 15%; }
+    #studie { left: 15%; top: 0; flex-direction: column; }
+    #studie .arrow { margin-bottom: -.45em; transform: none; }
     #kunst { right: 4%; top: 3.8em; }
     .info { display: block; margin: 0; }
-    section { padding: 20px 0 0; border-top: 2px solid #328851; }
+    section { padding: 20px 0 0; border-top: 2px solid currentColor; }
     h2 { font-size: 27px; line-height: 34px; }
-    #kontakt { border-color: #085abe; margin-top: 120px; }
+    #kontakt { margin-top: 120px; }
     .email { margin: 56px 0 0; }
     .email img { width: 32px; margin-bottom: 6px; }
 }

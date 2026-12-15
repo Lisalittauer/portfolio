@@ -1,3 +1,92 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=DM+Sans&family=Reem+Kufi+Ink&display=swap');
+
+* { box-sizing: border-box; }
 body {
-    background-color: #C6C3BA;
+    margin: auto;
+    max-width: 1440px;
+    background: #c6c3ba;
+    color: #21211e;
+    font: min(1.25vw, 18px)/1.44 'DM Sans', Arial, sans-serif;
+    overflow-wrap: break-word;
 }
+h1, h2, .projects { font-family: 'Reem Kufi Ink', 'Trebuchet MS', sans-serif; font-weight: normal; }
+h1, h2, p { margin: 0; }
+a { color: #6b551f; }
+a:hover, a:focus-visible { background-color: #e3ed52; }
+header, section { position: relative; }
+header { height: 20em; padding: 8.9em 0 0 4.9%; font-size: 1em; }
+header p { width: 52%; font-size: 1.222em; line-height: 1.41; }
+h1, nav { position: absolute; }
+h1 { top: .35em; left: 6%; color: #173d9a; font-size: 3.55em; transform: rotate(-9deg); }
+nav { display: flex; gap: 1.6em; right: 6.5%; top: 6.4em; transform: rotate(17deg); font-size: 1.11em; }
+.cta { position: absolute; left: 23.5%; top: 14.8em; padding: .25em .6em; background: #e3ed52; transform: rotate(22deg); }
+.cta::before {
+    content: ''; position: absolute; width: 3.6em; height: 4em;
+    background: url(images/pil1.png) center/contain no-repeat;
+    left: -3.1em; top: -1.15em; transform: rotate(105deg);
+}
+.sun { position: absolute; right: 3.4%; top: 1em; width: 3.8em; height: 3.8em; background: url(images/sol.jpg) center/cover; }
+.sun i { position: absolute; inset: 14% 12%; background: url(images/solstråle.png) center/contain no-repeat; transform: rotate(var(--angle)) translateX(4em) rotate(-43deg); }
+.sun i:nth-child(1) { --angle: -163deg; }
+.sun i:nth-child(2) { --angle: 163deg; }
+.sun i:nth-child(3) { --angle: 111deg; }
+.sun i:nth-child(4) { --angle: 76deg; }
+.sun i:nth-child(5) { --angle: 45deg; }
+
+/* De fire streger omkring toppen */
+header::before, header::after, .projects::before, .projects::after, section::before, section::after {
+    content: ''; position: absolute; pointer-events: none; z-index: -1;
+}
+header::before, header::after { height: .27em; background: currentColor; }
+header::before { width: 61%; left: 1%; top: 4.6em; transform: rotate(-9.5deg); }
+header::after { width: 46%; right: 0; top: 5.9em; transform: rotate(17deg); }
+.projects { position: relative; height: 11.6em; font-size: 2.667em; }
+.projects::before, .projects::after { width: .1em; height: 19em; background: currentColor; }
+.projects::before { left: 2.5%; top: -5.1em; transform: rotate(1.8deg); }
+.projects::after { right: 2.5%; top: -4em; transform: rotate(-2.6deg); }
+.projects a { position: absolute; display: flex; align-items: center; color: inherit; text-underline-offset: .33em; text-decoration-thickness: .05em; }
+#studie { left: 9.5%; flex-direction: column; }
+#kunst { right: 13.5%; top: 1.85em; flex-direction: column-reverse; }
+.arrow { width: 1.5em; }
+#studie .arrow { margin-bottom: -.45em; }
+#kunst .arrow { transform: rotate(180deg); }
+.window { width: 4.4em; height: 4.1em; overflow: hidden; margin: .45em 0 .25em; display: grid; place-content: center; }
+.window img { width: 11em; }
+.placeholder:not(:target), .mobile { display: none; }
+.placeholder { text-align: center; margin-bottom: 3em; }
+
+.info { display: grid; grid-template-columns: 57% 40%; gap: 3%; margin: 1em 7% 2em 6%; align-items: center; }
+section { padding: 1.7em 1.15em; }
+h2 { font-size: 2.22em; margin-bottom: .5em; }
+p + p { margin-top: 1.4em; }
+section::before { inset: -4% 0; border-inline: .28em solid #5c8d3a; transform: skewX(.5deg); }
+section::after { inset: 0 -5%; border-block: .28em solid #328851; transform: skewY(-1deg); }
+#kontakt::before { border-color: #48747e; transform: skewX(2deg); }
+#kontakt::after { border-color: #085abe; transform: perspective(35em) rotateY(-9deg); }
+.email { display: block; width: fit-content; margin-left: 62%; color: #173d9a; }
+.email img { width: 2.8em; display: block; transform: rotate(90deg); }
+
+@media (max-width: 960px) {
+    body { font-size: 16px; line-height: 1.5; padding: 0 6% 40px; max-width: 660px; }
+    header { height: auto; padding: 24px 0 0; }
+    .desktop, .sun, .window, header::before, header::after, .projects::before, .projects::after, section::before, section::after { display: none; }
+    .mobile { display: inline; }
+    .mobile::after { content: ''; display: block; margin-bottom: 1.5em; }
+    nav, h1, .cta { position: static; transform: none; }
+    nav { gap: 3%; font-size: min(3.35vw, 13px); padding-bottom: 22px; border-bottom: 1px solid #89877d; }
+    nav a:last-child { margin-left: 4%; }
+    h1 { font-size: 37px; line-height: 46px; transform: rotate(-4deg); margin: 20px 0 23px; }
+    header p { width: auto; font-size: inherit; line-height: inherit; }
+    .cta { position: relative; display: inline-block; left: auto; top: auto; margin-top: 36px; font-size: 15px; }
+    .cta::before { left: 95%; top: -.9em; transform: rotate(-90deg); width: 2.6em; }
+    .projects { font-size: 29px; height: 8em; margin-top: 1.15em; }
+    #studie { left: 15%; }
+    #kunst { right: 4%; top: 3.8em; }
+    .info { display: block; margin: 0; }
+    section { padding: 20px 0 0; border-top: 2px solid #328851; }
+    h2 { font-size: 27px; line-height: 34px; }
+    #kontakt { border-color: #085abe; margin-top: 120px; }
+    .email { margin: 56px 0 0; }
+    .email img { width: 32px; margin-bottom: 6px; }
+}
+

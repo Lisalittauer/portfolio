@@ -1,11 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
-<link rel="stylesheet" href="style.css">
+﻿<!doctype html>
+<html lang="da">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lisa Littauer – Portfolio</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+<header>
+    <div class="sun" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <nav aria-label="Hovedmenu">
+        <a href="#studie">Studieprojekter</a>
+        <a href="#kunst">Kunstprojekter</a>
+        <a href="#om">Om mig</a>
+        <a href="#kontakt">Kontakt</a>
+    </nav>
+    <h1>Lisa Littauer</h1>
+    <p>Jeg arbejder med webdesign, grafisk design og levende billeder.<br class="desktop">
+        Jeg søger praktik et sted, hvor jeg kan være med til at formidle kunst og kultur digitalt.</p>
+    <a class="cta" href="#kontakt">Kontakt mig om praktik</a>
+</header>
+<main>
+    <div class="projects">
+        <a id="studie" href="#studieliste">
+            <img class="arrow" src="images/pil2.png" alt="">
+            Studieprojekter
+            <span class="window"><img src="images/vindue1.png" alt=""></span>
+        </a>
+        <a id="kunst" href="#kunstliste">
+            <img class="arrow" src="images/pil2.png" alt="">
+            Kunstprojekter
+            <span class="window"><img src="images/vindue2.png" alt=""></span>
+        </a>
+    </div>
+    <!-- Erstat projektlinkene ovenfor med undersidernes adresser, når de er klar. -->
+    <p class="placeholder" id="studieliste">Studieprojekter kommer snart.</p>
+    <p class="placeholder" id="kunstliste">Kunstprojekter kommer snart.</p>
+    <div class="info">
+        <section id="om">
+            <h2>Om mig</h2>
+            <p>Jeg læser multimediedesign online på Zealand og går samtidig på en deltids-bacheloruddannelse på Gerrit Rietveld Academie i Amsterdam.<span class="mobile"> På Zealand arbejder jeg med webdesign, grafisk design og digital formidling.</span> Jeg har tidligere gået på længerevarende forløb på Københavns Film- og Fotoskole og på den fotografiske billedkunstskole Fatamorgana.</p>
+            <p class="desktop">På Zealand arbejder jeg med webdesign, grafisk design og digital formidling. Gennem flere års arbejde hos pladeselskabet Sundance/Stunt Records har jeg fået erfaring med at lave layout, grafik og video til nye udgivelser og sociale medier.</p>
+            <p>I min kunstneriske praksis arbejder jeg på tværs af medier, bl.a. med maleri, skulptur, animation, video, lyd og tekst. Jeg holder af at skabe fortællinger og at bygge verdener både digitalt og fysisk.</p>
+            <p>Jeg arbejder selvstændigt, tager ansvar for mine opgaver og går op i detaljerne.<br>Når jeg udvikler idéer, arbejder jeg gerne intuitivt og kan godt lide at lære nyt undervejs.</p>
+        </section>
+        <section id="kontakt">
+            <h2>Kontakt</h2>
+            <p>Jeg søger praktik inden for kunst og kultur og er især interesseret i områder der har at gøre med bøger, spil, animation, film eller musik. Jeg vil gerne arbejde med fx webdesign, frontendudvikling, grafisk design, levende billeder, lyddesign og visuelle og interaktive fortællinger. Har du en praktikmulighed? Skriv gerne til mig!</p>
+            <!-- Tilføj din e-mailadresse efter mailto: -->
+            <a class="email" href="mailto:"><img src="images/pil3.png" alt="">E-mailadresse</a>
+        </section>
+    </div>
+</main>
 </body>
 </html>

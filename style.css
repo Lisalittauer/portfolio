@@ -34,6 +34,14 @@ nav { display: flex; gap: 3em; right: 7%; top: 6.4em; transform: rotate(17deg); 
 .sun i:nth-child(4) { --angle: 76deg; }
 .sun i:nth-child(5) { --angle: 45deg; translate: .25em .25em; }
 
+@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+    header .sun i { animation: solstraaler 5s ease-in-out -2.5s infinite alternate; }
+}
+@keyframes solstraaler {
+    from { rotate: -7deg; }
+    to { rotate: 7deg; }
+}
+
 /* De fire streger omkring toppen */
 header::before, header::after, .projects::before, .projects::after, section::before, section::after {
     content: ''; position: absolute; pointer-events: none; z-index: -1;
@@ -142,6 +150,38 @@ p + p { margin-top: 1.4em; }
 .year { font-size: .89em; margin-top: .4em; }
 .gallery { display: flex; align-items: center; gap: .6em; }
 .gallery img { display: block; min-width: 0; width: 100%; height: auto; }
+.gallery button {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+.gallery button:focus-visible { outline: 3px solid #173d9a; outline-offset: 3px; }
+
+body:has(.lightbox[open]) { overflow: hidden; }
+.lightbox { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 96dvh; }
+.lightbox::backdrop { background: rgb(20 20 18 / 92%); }
+.lightbox button {
+    display: block;
+    margin: 0 0 8px auto;
+    padding: 0 18px;
+    border: 0;
+    background: #e3ed52;
+    color: #21211e;
+    font: 18px/44px 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+.lightbox button:focus-visible { outline: 3px solid #173d9a; outline-offset: -4px; }
+.lightbox img {
+    display: block;
+    max-width: 96vw;
+    max-height: calc(96dvh - 52px);
+    object-fit: contain;
+    margin: auto;
+}
 
 .grobund { margin-right: -5%; --width: 69%; }
 .study {

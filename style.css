@@ -12,7 +12,8 @@ body {
 h1, h2, .projects { font-family: 'Reem Kufi Ink', 'Trebuchet MS', sans-serif; font-weight: normal; }
 h1, h2, p { margin: 0; }
 a { color: #6b551f; }
-a:hover, a:focus-visible { background-color: #e3ed52; }
+a:not(.projects a):is(:hover, :focus-visible),
+.projects a:is(:hover, :focus-visible) .project-title { background-color: #e3ed52; }
 header, section { position: relative; }
 header { height: 20em; padding: 8.9em 0 0 4.9%; font-size: 1em; }
 header p { width: 52%; font-size: 1.222em; line-height: 1.41; }
